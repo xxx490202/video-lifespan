@@ -908,6 +908,7 @@ function showScreen(name){
   S.screen=name; document.body.classList.toggle('inapp',name==='app'); document.body.classList.toggle('inscene',name==='scene');
   [['lock','#scrLock'],['home','#scrHome'],['app','#scrApp'],['scene','#scrScene']].forEach(([k,sel])=>{$(sel).classList.toggle('active',k===name);});
   if(name==='app'){ fitFilmCanvas(); lastDrawn=-1; drawFilm(S.vt); }
+  if(name==='scene') fitScene();
 }
 function unlock(){
   if(S.screen!=='lock'||S.busy) return;
@@ -1407,7 +1408,18 @@ function fitPhone(){
   const s=Math.min(1, availH/888, availW/436);
   document.documentElement.style.setProperty('--s', Math.max(.5,s).toFixed(3));
 }
-function onResize(){ fitPhone(); fitFilmCanvas(); lastDrawn=-1; if(S.screen==='app') drawFilm(S.vt); }
+function fitScene(){
+  const scr=$('#scrScene'), hint=$('#scHint'); if(!scr) return;
+  const w=scr.clientWidth, h=scr.clientHeight; if(!w||!h) return;
+  let sc=Math.min(w/390, h/844);
+  // 底部操作提示会盖住桌角：视口不够高时把整块舞台再收一点，让桌面和 Clawd 停在提示条上方
+  if(hint && hint.offsetParent){
+    const top=hint.offsetTop-8, maxSc=(top-h/2)/351;   // 舞台居中时内容最低点（设计稿 y=773）= h/2 + 351·sc
+    if(maxSc>0.3 && maxSc<sc) sc=maxSc;
+  }
+  scr.style.setProperty('--sc', Math.max(.3, sc).toFixed(4));
+}
+function onResize(){ fitPhone(); fitScene(); fitFilmCanvas(); lastDrawn=-1; if(S.screen==='app') drawFilm(S.vt); }
 function bindAll(){
   $('#btnBack').addEventListener('click',backHome);
   $('#btnNext').addEventListener('click',goNext);
