@@ -1,0 +1,233 @@
+<div class="page">
+  <div class="margin-line"></div>
+  <svg class="defs" aria-hidden="true">
+    <defs>
+      <filter id="rough" x="-6%" y="-6%" width="112%" height="112%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="7" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="1.6" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <filter id="rough2" x="-8%" y="-8%" width="116%" height="116%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="3" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- 20 秒纸艺短片：离屏画布（1920×1080，逐帧绘制），画面再取景画到手机里的 #vFilm -->
+  <canvas id="stage" class="film-src" width="1920" height="1080" aria-hidden="true"></canvas>
+  <audio id="filmAudio" src="__FILM_AUDIO__" preload="auto"></audio>
+
+  <main class="stage">
+    <!-- 旁白 -->
+    <section class="panel" aria-label="旁白与时间站">
+      <div>
+        <div class="p-kicker">数据新闻 · 交互版</div>
+        <h1>一个视频<br>能热闹<span class="hl">多久<svg viewBox="0 0 140 14" preserveAspectRatio="none" aria-hidden="true"><path d="M4 9 C 26 3, 50 12, 76 7 S 118 4, 136 8" fill="none" stroke="#E05252" stroke-width="3" stroke-linecap="round"/></svg></span></h1>
+        <p class="p-lede">手机里放着一段 20 秒的原创纸艺短片，把它当成一条刚投稿的视频：从上线走到第 168 小时，滑一滑、点一点，时间会自己走。</p>
+      </div>
+      <ol class="stations" id="stations" aria-label="时间站"></ol>
+      <div class="p-now" aria-live="polite">
+        <div class="p-now-k" id="panelKicker">第 0 小时 · 上线</div>
+        <h2 id="panelTitle">…</h2>
+        <p id="panelCopy">…</p>
+      </div>
+      <div class="p-tools">
+        <button class="tool" id="btnMusic" type="button">♪ 配乐 · 开</button>
+        <button class="tool" id="btnRestart" type="button">↺ 重新开始</button>
+      </div>
+      <p class="p-keys" aria-label="快捷键"><span><kbd>空格</kbd>暂停</span><span><kbd>←</kbd><kbd>→</kbd>切站</span><span><kbd>M</kbd>配乐</span><span><kbd>R</kbd>重来</span></p>
+    </section>
+
+    <!-- 手机 -->
+    <div class="phone-wrap" id="phoneWrap">
+      <div class="phone" id="phone">
+        <div class="phone-face" id="phoneFace">
+          <div class="notch"></div>
+
+          <!-- ① 锁屏 -->
+          <section class="scr scr-lock active" id="scrLock" aria-label="手机锁屏">
+            <svg class="sky-svg" id="lockSvg" viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+            <div class="statusbar"><span class="sb-time">08:00</span><div class="sb-r"><svg viewBox="0 0 18 14"><path d="M1 13 V9 M5.3 13 V6 M9.6 13 V3 M14 13 V1"/></svg><svg viewBox="0 0 20 14"><path d="M2 5 Q10 -1 18 5 M5 8 Q10 4 15 8 M8 11 Q10 9.5 12 11"/></svg><span class="battery"></span></div></div>
+            <div class="lock-inner" id="lockInner">
+              <div class="lock-meta" id="lockMeta">12 月 6 日 · 上午</div>
+              <div class="lock-time" id="lockTime">08:00</div>
+              <div class="lock-chip" id="lockChip">第 0 小时 · 上线</div>
+              <div class="lock-noti" id="lockNoti" role="button" tabindex="0" aria-label="打开通知，直接进入视频">
+                <span class="noti-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13.5" rx="4.4" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M9.4 10.6 L11.2 12.6 L9.4 14.6 M14.6 10.6 L12.8 12.6 L14.6 14.6" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <span class="noti-body"><b>哔哩哔哩<i>现在</i></b><em>你关注的 UP 主更新了：纸片动画｜Quanta，你能做什么？</em></span>
+                <span class="noti-arr" aria-hidden="true">›</span>
+              </div>
+            </div>
+            <img class="lock-clawd" id="lockClawd" src="__CLAWD_READING__" alt="" aria-hidden="true" draggable="false">
+            <div class="lock-bottom" id="lockBottom">
+              <div class="swipe-hint" id="swipeHint">
+                <svg viewBox="0 0 34 30" aria-hidden="true"><path d="M6 18 L17 7 L28 18"/><path d="M6 27 L17 16 L28 27" opacity=".45"/></svg>
+                <span>上滑解锁</span>
+              </div>
+              <div class="lock-drag-tip">按住往上拖，或点上面的通知直接进视频</div>
+            </div>
+          </section>
+
+          <!-- ② 桌面 -->
+          <section class="scr scr-home" id="scrHome" aria-label="手机桌面">
+            <svg class="sky-svg" id="homeSvg" viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+            <div class="statusbar"><span class="sb-time">08:00</span><div class="sb-r"><svg viewBox="0 0 18 14"><path d="M1 13 V9 M5.3 13 V6 M9.6 13 V3 M14 13 V1"/></svg><svg viewBox="0 0 20 14"><path d="M2 5 Q10 -1 18 5 M5 8 Q10 4 15 8 M8 11 Q10 9.5 12 11"/></svg><span class="battery"></span></div></div>
+            <div class="home-inner" id="homeInner">
+              <div class="home-clock"><b id="homeTime">08:00</b><span id="homeDate">12 月 6 日 · 上午</span></div>
+              <div class="home-apps">
+                <div class="app-slot">
+                  <div class="app-menu" id="appMenu" role="menu" aria-label="应用菜单">
+                    <button type="button" id="appOpen" role="menuitem">打开</button>
+                    <button type="button" id="appRemove" role="menuitem">移除</button>
+                  </div>
+                  <button class="app" id="appBili" type="button" aria-label="打开哔哩哔哩">
+                    <svg class="app-ico" viewBox="0 0 96 96" aria-hidden="true">
+                      <path d="M30 15 L21 5 M66 15 L75 5" stroke="#1B2634" stroke-width="3" stroke-linecap="round" fill="none"/>
+                      <rect x="5" y="13" width="86" height="77" rx="24" fill="#FB7299" stroke="#1B2634" stroke-width="2.2" filter="url(#rough)"/>
+                      <rect x="21" y="31" width="54" height="42" rx="11" fill="#FFFFFF" stroke="#1B2634" stroke-width="2" filter="url(#rough)"/>
+                      <path d="M36 44 L42 51 L36 58 M60 44 L54 51 L60 58" fill="none" stroke="#1B2634" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                      <circle cx="48" cy="67" r="2.4" fill="#1B2634"/>
+                    </svg>
+                    <span class="app-name">哔哩哔哩</span>
+                  </button>
+                </div>
+              </div>
+              <div class="home-hint" id="homeHint">点一下 App 进到视频里 · 长按图标编辑</div>
+              <img class="home-clawd" id="homeClawd" src="__CLAWD_GROOVE__" alt="" aria-hidden="true" draggable="false">
+              <div class="home-dock" id="homeDock" aria-label="壁纸" hidden><span class="on" role="button" tabindex="0" aria-label="壁纸：山湖"></span></div>
+            </div>
+          </section>
+
+          <!-- ③ 视频页 -->
+          <section class="scr scr-app" id="scrApp" aria-label="视频与图表">
+            <div class="app-top">
+              <button class="ic" id="btnBack" type="button" aria-label="返回桌面">←</button>
+              <div class="app-tabs"><span class="on">推荐</span><span>关注</span></div>
+              <button class="ic mu" id="btnMusicA" type="button" aria-label="配乐开关">♪</button>
+              <div class="app-clock" id="appClock">08:00</div>
+            </div>
+            <div class="app-scroll" id="appScroll">
+              <div class="video" id="video">
+                <canvas id="vFilm" class="v-film" aria-label="正在播放的纸艺短片"></canvas>
+                <div class="v-dm" id="vDm"></div>
+                <div class="v-topmeta"><span class="v-tag">纸艺短片 · 20 秒</span><span class="v-catch" id="vCatch"></span><span class="v-time" id="vTime">00:00 / 00:20</span></div>
+                <div class="v-sub" id="vSub"></div>
+                <div class="v-speed" id="vSpeed">2× 倍速</div>
+                <div class="v-paused">已暂停 · 点一下继续</div>
+                <div class="v-play" aria-hidden="true"><svg viewBox="0 0 28 28"><path d="M6 3 L25 14 L6 25 Z"/></svg></div>
+                <div class="v-heart" id="vHeart" aria-hidden="true">♥</div>
+                <div class="v-bottom">
+                  <div class="v-prog" id="vProg" role="slider" aria-label="播放进度" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0"><i id="vProgBar"></i><b id="vKnob"></b></div>
+                  <div class="v-ctrl">
+                    <span class="dm-tg" id="dmTg">弹幕 开</span>
+                    <span class="dm-colors" id="dmColors" role="group" aria-label="弹幕颜色">
+                      <button type="button" class="dmc d-w on" data-c="w" aria-label="白色弹幕"></button>
+                      <button type="button" class="dmc d-r" data-c="r" aria-label="红色弹幕"></button>
+                      <button type="button" class="dmc d-b" data-c="b" aria-label="蓝色弹幕"></button>
+                    </span>
+                    <span class="v-count" id="vCount">1 次播放 · 0 条弹幕</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="v-info">
+                <b>纸片动画｜Quanta，你能做什么？</b>
+                <div class="v-meta">20 秒原创纸艺短片 · 循环播放 · 数据：上线后 7 天的热度</div>
+                <div class="v-up">
+                  <span class="up-av" aria-hidden="true">Q</span>
+                  <div class="up-txt"><strong>Quanta</strong><i class="up-badge">UP</i><em>纸艺动画 · 2.4 万粉丝</em></div>
+                  <button type="button" class="up-follow" id="upFollow">＋ 关注</button>
+                </div>
+              </div>
+
+              <div class="dm-bar">
+                <input id="dmText" maxlength="24" placeholder="发个弹幕…" enterkeyhint="send" autocomplete="off">
+                <button id="dmSend" type="button">发送</button>
+              </div>
+              <div class="dm-quick" id="dmQuick">
+                <span>快捷弹幕</span>
+                <button type="button">来了来了</button>
+                <button type="button">好可爱</button>
+                <button type="button">这转场绝了</button>
+                <button type="button">再看亿遍</button>
+              </div>
+
+              <div class="actions" id="actions">
+                <button class="act" id="actLike" type="button" aria-label="点赞">
+                  <svg viewBox="0 0 26 26"><path d="M13 22 C 4 15.5, 2 10, 6 7 C 9 5, 12 7, 13 9.5 C 14 7, 17 5, 20 7 C 24 10, 22 15.5, 13 22 Z"/></svg>
+                  <b id="nLike">4</b><span>点赞</span>
+                </button>
+                <button class="act" id="actCoin" type="button" aria-label="投币">
+                  <svg viewBox="0 0 26 26"><circle cx="13" cy="13" r="9.4"/><rect x="10.2" y="10.2" width="5.6" height="5.6" rx="1"/></svg>
+                  <b id="nCoin">0</b><span>投币</span>
+                </button>
+                <button class="act" id="actFav" type="button" aria-label="收藏">
+                  <svg viewBox="0 0 26 26"><path d="M13 2.5 L16.4 9.2 L23.8 10.3 L18.4 15.6 L19.7 23 L13 19.4 L6.3 23 L7.6 15.6 L2.2 10.3 L9.6 9.2 Z"/></svg>
+                  <b id="nFav">0</b><span>收藏</span>
+                </button>
+                <button class="act" id="actShare" type="button" aria-label="转发">
+                  <svg viewBox="0 0 26 26"><path d="M14 5 L24 13 L14 21 V16 C 9 16, 5 18, 2 22 C 3 14, 7 9, 14 9 Z"/></svg>
+                  <b id="nShare">0</b><span>转发</span>
+                </button>
+                <button class="act" id="actCmt" type="button" aria-label="评论">
+                  <svg viewBox="0 0 26 26"><path d="M4 5 H22 V17 H12 L7 22 V17 H4 Z"/></svg>
+                  <b id="nReply">2</b><span>评论</span>
+                </button>
+              </div>
+
+              <div class="cmt" id="cmt">
+                <div class="cmt-head">评论 <b id="cmtN">2</b><span>按热度</span></div>
+                <div class="cmt-list" id="cmtList"></div>
+                <div class="cmt-add">
+                  <input id="cmtText" maxlength="40" placeholder="说点什么…" enterkeyhint="send" autocomplete="off">
+                  <button id="cmtSend" type="button">发布</button>
+                </div>
+              </div>
+
+              <div class="chart-card" id="chartCard">
+                <div class="cc-head"><span class="cc-kicker" id="ccKicker">第 1 站 / 共 9 站</span><span class="cc-hour" id="ccHour">12 月 6 日 08:00</span></div>
+                <h3 id="ccTitle">…</h3>
+                <p class="cc-copy" id="ccCopy">…</p>
+                <div class="cc-chart" id="ccChart"></div>
+                <div class="cc-note" id="ccNote"></div>
+                <button class="next-btn" id="btnNext" type="button">让时间走一会儿</button>
+                <div class="cc-swipe">← 左右滑卡片，切到上一站 / 下一站的图表 →</div>
+              </div>
+              <div class="app-end"></div>
+              <div class="app-foot">xyc <b>design</b></div>
+            </div>
+
+            <!-- 分享面板 -->
+            <div class="sheet-mask" id="shareMask"></div>
+            <div class="sheet" id="shareSheet" aria-hidden="true">
+              <div class="sheet-t">分享到</div>
+              <div class="sheet-row">
+                <button type="button" data-share="copy"><i class="sh-ico sh-copy"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="12" rx="2"/><path d="M5 16 V6 a2 2 0 0 1 2-2 h9"/></svg></i><span>复制链接</span></button>
+                <button type="button" data-share="wx"><i class="sh-ico sh-wx"><svg viewBox="0 0 24 24"><path d="M4 10 C4 6.5 7.5 4 11.5 4 S19 6.5 19 10 S15.5 16 11.5 16 c-1 0-2-.1-2.9-.4 L5 17 l1-2.6 C4.7 13.3 4 11.7 4 10 Z"/></svg></i><span>微信</span></button>
+                <button type="button" data-share="qq"><i class="sh-ico sh-qq"><svg viewBox="0 0 24 24"><path d="M12 3.5 C7.8 3.5 5.5 6.6 5.5 10.5 c0 1.8-1 3.4-1.6 4.6 -.5 1 .1 1.7 1.1 1.4 l1.2-.4 c.6 1.4 1.9 2.5 3.6 2.9 -.4.5-1.1.9-1.1 1.3 0 .5 1.8.6 3.3.6 s3.3-.1 3.3-.6 c0-.4-.7-.8-1.1-1.3 1.7-.4 3-1.5 3.6-2.9 l1.2.4 c1 .3 1.6-.4 1.1-1.4 -.6-1.2-1.6-2.8-1.6-4.6 0-3.9-2.3-7-6.5-7 Z"/></svg></i><span>QQ</span></button>
+              </div>
+              <button type="button" class="sheet-cancel" id="shareCancel">取消</button>
+            </div>
+          </section>
+
+          <!-- ④ 窗边桌前 -->
+          <section class="scr scr-scene" id="scrScene" aria-label="窗边的桌子与时间流动">
+            <div class="scene-wrap" id="sceneWrap">
+              <svg class="sc-svg" id="scSvg" viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+              <img class="sc-clawd" id="scClawd" src="__CLAWD_TYPING__" alt="" aria-hidden="true" draggable="false">
+              <span class="sc-clawd-tag" id="scClawdTag" aria-hidden="true">戳我 →</span>
+            </div>
+            <div class="sc-top"><b id="scDate">12 月 6 日</b><span id="scTime">08:00</span><em id="scPhase">时间在走…</em></div>
+            <div class="sc-hint" id="scHint">点一下回视频 · 点台灯开关 · 按住窗外左右拖拨时间</div>
+          </section>
+
+          <div class="flash" id="flash"></div>
+          <div class="toast" id="toast"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="foot">xyc <span>design</span></footer>
+  <button class="music-float" id="btnMusicM" type="button" aria-label="配乐开关">♪</button>
+</div>
